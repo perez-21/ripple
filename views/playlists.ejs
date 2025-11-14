@@ -1,0 +1,11 @@
+<%- include('header'); %>
+    <h2>Playlists</h2>
+    <div class="playlists">
+      <div class="playlist">
+        <h3><%= playlists[0].name %></h3>
+        <p><%= playlists[0].description %></p>
+        <p>Made by <%= playlists[0].owner.display_name %></p>
+        
+      </div>
+    </div>
+<%- include('footer'); %>
