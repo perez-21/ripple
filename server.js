@@ -52,12 +52,13 @@ app.get("/auth/callback", async function (req, res) {
     {
       headers: {
         "content-type": "application/x-www-form-urlencoded",
-        Authorization:
+        "Authorization":
           "Basic " +
-          new Buffer.from(client_id + ":" + client_secret).toString("base64"),
+          (new Buffer.from(client_id + ":" + client_secret).toString("base64")),
       },
     }
   );
+
 
   const { status, data } = response;
   if (status !== 200) {
@@ -78,9 +79,8 @@ app.get('/me', async function(req, res) {
   if (!access_token) {
     return res.send(`Ran into a problem: failed to get access token`);
   }
-  console.log(access_token);
   
-  response = await axios.get('https://api.spotify.com/v1/me', {headers: {
+  const response = await axios.get('https://api.spotify.com/v1/me', {headers: {
     'Authorization': `Bearer ${access_token}`
   }});
 
@@ -93,7 +93,7 @@ app.get('/me', async function(req, res) {
   const userId = data.id;
 
   res.render('me', {name, access_token, userId});
-  
+
 });
 
 app.get('/me/liked/convert', async function(req, res) {
@@ -136,7 +136,7 @@ app.get('/me/liked/convert', async function(req, res) {
 
     data = response.data;
     tracks.push(...data.items);
-    setTimeout(() => {console.log(tracks.length)}, 150);
+    setTimeout(() => {}, 150);
   }
 
   const trackURIs = tracks.map((item) => {
